@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07040a" />
+  <title>For Iqra (IQ) — Midnight Beneath the Hilltop Tree</title>
+  <style>
+    :root {
+      --bg-obsidian: #07040a;
+      --bg-plum: #1a0921;
+      --glass-bg: rgba(18, 8, 24, 0.68);
+      --glass-border: rgba(255, 133, 179, 0.26);
+      --glass-highlight: rgba(255, 209, 227, 0.12);
+      --rose-electric: #ff2a85;
+      --scarf-crimson: #e11d48;
+      --blush-soft: #ff85b3;
+      --sakura-pastel: #ffd1e3;
+      --mauve-muted: #a67c94;
+      --gold-warm: #ffd28a;
+      --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+      --font-script: "Snell Roundhand", "Apple Chancery", "Brush Script MT", "Segoe Script", Georgia, cursive;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-obsidian);
+      color: var(--sakura-pastel);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Fullscreen 60fps Midnight AoT Hilltop Canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: env(safe-area-inset-top, 10px) 14px env(safe-area-inset-bottom, 12px);
+      pointer-events: none;
+    }
+
+    .app-shell > * {
+      pointer-events: auto;
+    }
+
+    /* Cinematic Intro Curtain */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 38%, rgba(36, 11, 46, 0.72), rgba(7, 4, 10, 0.92));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    .intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-card {
+      max-width: 410px;
+      width: 100%;
+      text-align: center;
+      padding: 34px 26px 30px;
+      border-radius: 26px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 var(--glass-highlight), 0 0 40px rgba(255, 42, 133, 0.14);
+      animation: floatGentle 5.5s ease-in-out infinite;
+    }
+
+    .intro-crest {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 0 14px rgba(255, 42, 133, 0.55));
+    }
+
+    .intro-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 7vw, 2.7rem);
+      font-weight: 500;
+      color: var(--sakura-pastel);
+      line-height: 1.15;
+      text-shadow: 0 0 22px rgba(255, 42, 133, 0.42);
+      margin-bottom: 10px;
+    }
+
+    .intro-title span {
+      color: var(--rose-electric);
+      font-style: italic;
+    }
+
+    .intro-sub {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--mauve-muted);
+      margin-bottom: 26px;
+    }
+
+    /* Buttons */
+    .btn-rose {
+      appearance: none;
+      border: 1px solid rgba(255, 133, 179, 0.48);
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.88), rgba(225, 29, 72, 0.92));
+      color: #fff5f9;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 13px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 42, 133, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.32);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255, 42, 133, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-rose:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid rgba(255, 133, 179, 0.28);
+      background: rgba(18, 8, 24, 0.65);
+      color: var(--sakura-pastel);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 42, 133, 0.18);
+      border-color: rgba(255, 133, 179, 0.52);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.95);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 720px;
+      width: 100%;
+      margin: 6px auto 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(18, 8, 24, 0.6);
+      border: 1px solid rgba(255, 133, 179, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      color: var(--sakura-pastel);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose-electric);
+      box-shadow: 0 0 10px var(--rose-electric);
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chap-pill {
+      appearance: none;
+      width: 32px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 133, 179, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--mauve-muted);
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chap-pill.active {
+      width: 42px;
+      background: linear-gradient(135deg, var(--rose-electric), var(--scarf-crimson));
+      border-color: rgba(255, 209, 227, 0.65);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(255, 42, 133, 0.55);
+    }
+
+    /* Main Stage */
+    .stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 8px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .chapter {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.975);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.65s ease;
+      pointer-events: none;
+      padding: 4px 0;
+    }
+
+    .chapter.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Frosted Glass Card */
+    .glass-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+      border-radius: 26px;
+      padding: 20px 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 var(--glass-highlight);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      pointer-events: auto;
+    }
+
+    .glass-card::-webkit-scrollbar {
+      display: none;
+    }
+
+    .glass-card.sky-card {
+      background: rgba(16, 7, 22, 0.44);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .chap-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .chap-num {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+      margin-bottom: 4px;
+    }
+
+    .chap-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 4.5vw, 1.55rem);
+      font-weight: 500;
+      color: var(--sakura-pastel);
+      text-shadow: 0 0 18px rgba(255, 42, 133, 0.34);
+    }
+
+    .chap-hint {
+      font-size: 0.8rem;
+      color: var(--mauve-muted);
+      margin-top: 4px;
+    }
+
+    /* Bottom Footer Controls */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto 2px;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 133, 179, 0.28);
+      background: rgba(18, 8, 24, 0.72);
+      color: var(--sakura-pastel);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--rose-electric);
+      background: rgba(255, 42, 133, 0.22);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .chap-caption {
+      font-size: 0.76rem;
+      color: var(--mauve-muted);
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    /* ============================================================
+       CHAPTER 1: THE PATHS CONSTELLATION
+       ============================================================ */
+    .constellation-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 215px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 85%, rgba(255, 42, 133, 0.12), rgba(7, 4, 10, 0.28) 65%);
+      border: 1px solid rgba(255, 133, 179, 0.16);
+    }
+
+    #constellationSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .path-beam {
+      stroke: var(--rose-electric);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      fill: none;
+      filter: drop-shadow(0 0 8px var(--rose-electric));
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawBeam 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .path-beam-core {
+      stroke: var(--sakura-pastel);
+      stroke-width: 1;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawBeam 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .star-node {
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .star-node:hover {
+      transform: scale(1.16);
+    }
+
+    .star-pulse-ring {
+      fill: none;
+      stroke: var(--blush-soft);
+      stroke-width: 1.4;
+      opacity: 0.65;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starRing 2.6s ease-out infinite;
+    }
+
+    .star-node.lit .star-pulse-ring {
+      stroke: var(--rose-electric);
+      animation: starRing 1.8s ease-out infinite;
+    }
+
+    .compliment-stage {
+      margin-top: 14px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 42, 133, 0.08);
+      border: 1px solid rgba(255, 133, 179, 0.22);
+    }
+
+    .compliment-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.06rem, 4vw, 1.32rem);
+      color: var(--sakura-pastel);
+      text-shadow: 0 0 14px rgba(255, 42, 133, 0.48);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .compliment-progress {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--blush-soft);
+      letter-spacing: 0.08em;
+    }
+
+    /* ============================================================
+       CHAPTER 2: ROSE BOUQUET & WRAP THE SCARF
+       ============================================================ */
+    .bouquet-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    #bouquetSvg {
+      width: min(280px, 72vw);
+      height: auto;
+      max-height: 36dvh;
+      overflow: visible;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Petal-by-petal bloom animation */
+    .bloom-part {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      opacity: 0;
+      transform: scale(0.25) rotate(-8deg);
+    }
+
+    .bouquet-bloomed .bloom-part {
+      animation: bloomPetal 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
+    }
+
+    .flower-sway {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: gentleSway 5.5s ease-in-out infinite;
+    }
+
+    .scarf-wrap-group {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.75);
+      transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scarf-wrap-group.wrapped {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .scarf-tail {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: tailFlutter 3.4s ease-in-out infinite;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 133, 179, 0.24);
+      background: rgba(18, 8, 24, 0.72);
+      color: var(--sakura-pastel);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .swatch-btn.active {
+      border-color: #fff;
+      box-shadow: 0 0 16px rgba(255, 42, 133, 0.45);
+      background: rgba(255, 42, 133, 0.18);
+    }
+
+    .swatch-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    /* Interactive Drag/Tap Wrap Track */
+    .wrap-track {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      height: 46px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 133, 179, 0.3);
+      overflow: hidden;
+      touch-action: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wrap-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.55), var(--active-scarf, #e11d48));
+      transition: width 0.08s linear;
+    }
+
+    .wrap-thumb {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff4f8;
+      color: var(--scarf-crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      transition: left 0.08s linear;
+    }
+
+    .wrap-label {
+      position: relative;
+      z-index: 1;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      color: var(--sakura-pastel);
+      padding-left: 26px;
+      pointer-events: none;
+    }
+
+    .scarf-quote {
+      margin-top: 12px;
+      min-height: 42px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      color: var(--sakura-pastel);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      text-shadow: 0 0 16px rgba(255, 42, 133, 0.5);
+    }
+
+    .scarf-quote.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       CHAPTER 3: WINGS OF FREEDOM VINYL TURNTABLE
+       ============================================================ */
+    .turntable-deck {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 6px auto 12px;
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(28, 12, 36, 0.92), rgba(10, 5, 14, 0.96));
+      border: 1px solid rgba(255, 133, 179, 0.28);
+      box-shadow: inset 0 2px 12px rgba(255, 133, 179, 0.08), 0 18px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .platter-area {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-disc {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      position: relative;
+      background:
+        radial-gradient(circle at center, #111 0 31%, transparent 31.5%),
+        repeating-radial-gradient(circle at center, #0c0a0f 0px, #0c0a0f 2px, #19131e 3px, #0c0a0f 4px);
+      box-shadow: 0 0 0 3px #1f1426, 0 0 28px rgba(255, 42, 133, 0.2), inset 0 0 24px rgba(0, 0, 0, 0.9);
+      animation: spinVinyl 4.6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .turntable-deck.playing .vinyl-disc {
+      animation-play-state: running;
+      box-shadow: 0 0 0 3px #2d142c, 0 0 36px rgba(255, 42, 133, 0.42), inset 0 0 24px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Non-rotating glossy light sheen over vinyl */
+    .vinyl-gloss {
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 20deg,
+        transparent 0deg 55deg,
+        rgba(255, 209, 227, 0.14) 75deg 98deg,
+        transparent 125deg 235deg,
+        rgba(255, 42, 133, 0.12) 255deg 278deg,
+        transparent 305deg 360deg
+      );
+      pointer-events: none;
+    }
+
+    .vinyl-label {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #3a1130, #160715 70%);
+      border: 2px solid rgba(255, 133, 179, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 12px rgba(255, 42, 133, 0.4);
+    }
+
+    .vinyl-spindle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #a67c94);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Tonearm */
+    .tonearm-assembly {
+      position: absolute;
+      top: 6px;
+      right: -12px;
+      width: 72px;
+      height: 164px;
+      transform-origin: 48px 22px;
+      transform: rotate(-24deg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .turntable-deck.playing .tonearm-assembly {
+      transform: rotate(7deg);
+    }
+
+    .eq-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      height: 44px;
+      margin: 14px auto 12px;
+      padding: 6px 12px;
+      border-radius: 14px;
+      background: rgba(7, 4, 10, 0.52);
+      border: 1px solid rgba(255, 133, 179, 0.16);
+    }
+
+    .eq-bar {
+      width: 6px;
+      height: 6px;
+      border-radius: 4px;
+      background: linear-gradient(to top, var(--scarf-crimson), var(--rose-electric), var(--sakura-pastel));
+      box-shadow: 0 0 8px rgba(255, 42, 133, 0.55);
+      transition: height 0.06s linear;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .track-meta {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--mauve-muted);
+    }
+
+    .track-meta strong {
+      color: var(--sakura-pastel);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       CHAPTER 4: FROSTED MIST WIPE — URDU SHAYARI
+       ============================================================ */
+    .mist-frame {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, rgba(45, 13, 46, 0.85), rgba(12, 5, 17, 0.94));
+      border: 1px solid rgba(255, 133, 179, 0.32);
+      box-shadow: inset 0 0 38px rgba(255, 42, 133, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 20px;
+      margin-top: 8px;
+    }
+
+    .shayari-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 420px;
+    }
+
+    .shayari-ornament {
+      width: 110px;
+      height: 16px;
+      margin: 0 auto 12px;
+      opacity: 0.85;
+    }
+
+    .shayari-lines {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 3.8vw, 1.24rem);
+      line-height: 1.85;
+      color: var(--sakura-pastel);
+      text-shadow: 0 0 18px rgba(255, 42, 133, 0.45);
+    }
+
+    .shayari-sign {
+      margin-top: 14px;
+      font-family: var(--font-script);
+      font-size: 1.3rem;
+      color: var(--blush-soft);
+    }
+
+    #mistCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.9s ease;
+    }
+
+    #mistCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mist-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--mauve-muted);
+    }
+
+    /* ============================================================
+       CHAPTER 5: CHIBI EREN & MIKASA + SKY LANTERNS
+       ============================================================ */
+    .plushie-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(12px, 5vw, 34px);
+      padding: 10px 6px 4px;
+      position: relative;
+    }
+
+    .plushie-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .plushie-svg-wrap {
+      width: clamp(120px, 34vw, 152px);
+      height: auto;
+      transform-origin: center bottom;
+      will-change: transform;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
+    }
+
+    .plushie-name {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blush-soft);
+    }
+
+    .speech-box {
+      margin-top: 10px;
+      min-height: 64px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 42, 133, 0.09);
+      border: 1px solid rgba(255, 133, 179, 0.25);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speech-speaker {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-electric);
+      margin-bottom: 3px;
+    }
+
+    .speech-text {
+      font-family: var(--font-serif);
+      font-size: clamp(0.94rem, 3.5vw, 1.08rem);
+      color: var(--sakura-pastel);
+      line-height: 1.45;
+    }
+
+    .lantern-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lantern-count {
+      font-size: 0.78rem;
+      color: var(--gold-warm);
+      text-shadow: 0 0 10px rgba(255, 210, 138, 0.4);
+    }
+
+    /* Floating DOM Hearts for Plushies */
+    .pop-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 40;
+      font-size: 18px;
+      color: var(--rose-electric);
+      text-shadow: 0 0 10px rgba(255, 42, 133, 0.7);
+      animation: floatHeartUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Keyframes */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    @keyframes drawBeam {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes starRing {
+      0% { transform: scale(0.75); opacity: 0.85; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+
+    @keyframes bloomPetal {
+      0% { opacity: 0; transform: scale(0.2) rotate(-10deg); }
+      70% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+
+    @keyframes tailFlutter {
+      0%, 100% { transform: rotate(-3deg) skewX(1deg); }
+      50% { transform: rotate(4deg) skewX(-2deg); }
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatHeartUp {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+      20% { opacity: 1; transform: translate(var(--dx, 0px), -18px) scale(1.15); }
+      100% { opacity: 0; transform: translate(var(--dx2, 0px), -105px) scale(0.75); }
+    }
+
+    @media (max-height: 680px) {
+      .glass-card { padding: 14px 14px; }
+      .platter-area { width: 184px; height: 184px; }
+      .vinyl-disc { width: 176px; height: 176px; }
+      .mist-frame { min-height: 220px; padding: 18px 14px; }
+      .constellation-wrap { min-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 60fps Midnight AoT Hilltop Tree, Garden, Moon, Lanterns & Petals -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Cinematic Intro Overlay -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-card">
+      <svg class="intro-crest" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M50 14 L82 26 V54 C82 74 67 86 50 92 C33 86 18 74 18 54 V26 L50 14 Z" fill="rgba(255,42,133,0.16)" stroke="#ff85b3" stroke-width="2.2"/>
+        <!-- Stylized Wings of Freedom -->
+        <path d="M47 72 C34 62 26 48 25 32 C32 37 39 42 47 50 Z" fill="#ffd1e3" opacity="0.92"/>
+        <path d="M48 64 C38 56 32 45 31 35 C37 40 43 44 48 51 Z" fill="#ff85b3"/>
+        <path d="M53 72 C66 62 74 48 75 32 C68 37 61 42 53 50 Z" fill="#ff2a85" opacity="0.92"/>
+        <path d="M52 64 C62 56 68 45 69 35 C63 40 57 44 52 51 Z" fill="#ffd1e3"/>
+        <circle cx="50" cy="46" r="3.5" fill="#fff"/>
+      </svg>
+      <div class="intro-eyebrow">Beneath the Midnight Hilltop Tree</div>
+      <h1 class="intro-title">For <span>Iqra</span></h1>
+      <p class="intro-sub">
+        Five quiet midnight chapters woven in starlight, roses, crimson silk, and the paths that always lead back to you, IQ.
+      </p>
+      <button class="btn-rose" id="enterBtn">Enter The Paths</button>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Top Header & Chapter Pills -->
+    <header class="top-bar">
+      <div class="brand-tag">
+        <span class="brand-dot"></span>
+        <span>Iqra &bull; IQ</span>
+      </div>
+      <nav class="chapter-nav" aria-label="Chapters">
+        <button class="chap-pill active" data-chapter="0" aria-label="Chapter 1">I</button>
+        <button class="chap-pill" data-chapter="1" aria-label="Chapter 2">II</button>
+        <button class="chap-pill" data-chapter="2" aria-label="Chapter 3">III</button>
+        <button class="chap-pill" data-chapter="3" aria-label="Chapter 4">IV</button>
+        <button class="chap-pill" data-chapter="4" aria-label="Chapter 5">V</button>
+      </nav>
+    </header>
+
+    <!-- Chapters Stage -->
+    <main class="stage">
+      <!-- CHAPTER 1: THE PATHS STARLIGHT CONSTELLATION -->
+      <section class="chapter active" id="chapter-0" aria-label="Chapter 1: The Paths Starlight Constellation">
+        <div class="glass-card sky-card">
+          <div class="chap-header">
+            <div class="chap-num">Chapter I &bull; Above the Hilltop Tree</div>
+            <h2 class="chap-title">"The Paths" Starlight Constellation</h2>
+            <p class="chap-hint">Tap each glowing star to weave neon-pink Paths across the night sky</p>
+          </div>
+
+          <div class="constellation-wrap">
+            <svg id="constellationSvg" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffd1e3" stop-opacity="0.95"/>
+                  <stop offset="45%" stop-color="#ff2a85" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#ff2a85" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="pinkGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <!-- Subtle faint guide constellation lines -->
+              <polyline points="68,175 138,82 214,132 292,66 356,158" fill="none" stroke="rgba(255,133,179,0.14)" stroke-width="1.2" stroke-dasharray="4 5"/>
+              <!-- Active neon-pink Paths beams injected dynamically -->
+              <g id="constellationBeams"></g>
+              <!-- 5 Interactive Stars -->
+              <g id="constellationStars"></g>
+            </svg>
+          </div>
+
+          <div class="compliment-stage">
+            <div class="compliment-text" id="complimentText">Tap a star above the tree to awaken The Paths...</div>
+            <div class="compliment-progress" id="complimentProgress">0 / 5 Stars Connected</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: INTERACTIVE ROSE BOUQUET & WRAP THE SCARF -->
+      <section class="chapter" id="chapter-1" aria-label="Chapter 2: Rose Bouquet and Wrap the Scarf">
+        <div class="glass-card">
+          <div class="chap-header">
+            <div class="chap-num">Chapter II &bull; Midnight Blooms</div>
+            <h2 class="chap-title">Rose Bouquet &amp; The Scarf</h2>
+            <p class="chap-hint">Pick a silk shade, then slide or tap to wrap it around the stems</p>
+          </div>
+
+          <div class="bouquet-stage">
+            <svg id="bouquetSvg" viewBox="0 0 300 320" fill="none">
+              <defs>
+                <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3c6e57"/>
+                  <stop offset="100%" stop-color="#173026"/>
+                </linearGradient>
+                <radialGradient id="roseDark" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ff6ea9"/>
+                  <stop offset="55%" stop-color="#d61f69"/>
+                  <stop offset="100%" stop-color="#610c31"/>
+                </radialGradient>
+                <radialGradient id="roseBright" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#ffd1e3"/>
+                  <stop offset="45%" stop-color="#ff2a85"/>
+                  <stop offset="100%" stop-color="#880e4f"/>
+                </radialGradient>
+                <linearGradient id="lilyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff0f6"/>
+                  <stop offset="55%" stop-color="#ff9ec4"/>
+                  <stop offset="100%" stop-color="#d94688"/>
+                </linearGradient>
+              </defs>
+
+              <g class="flower-sway">
+                <!-- Stems -->
+                <g stroke="url(#stemGrad)" stroke-linecap="round">
+                  <path d="M150 118 Q146 210 150 296" stroke-width="5.5"/>
+                  <path d="M104 134 Q124 210 144 294" stroke-width="4.5"/>
+                  <path d="M196 136 Q174 212 156 294" stroke-width="4.5"/>
+                  <path d="M84 166 Q116 226 138 292" stroke-width="3.8"/>
+                  <path d="M218 168 Q182 226 162 292" stroke-width="3.8"/>
+                </g>
+
+                <!-- Lush Leaves -->
+                <g class="bloom-part" style="--d:0.08s">
+                  <path d="M126 188 C92 174 72 188 68 206 C94 212 118 204 126 188 Z" fill="#1e4436" stroke="#3c7a62" stroke-width="1"/>
+                  <path d="M174 190 C208 176 228 190 232 208 C206 214 182 206 174 190 Z" fill="#1b3d30" stroke="#3c7a62" stroke-width="1"/>
+                  <path d="M116 140 C86 112 66 114 58 134 C82 146 104 148 116 140 Z" fill="#234e3e"/>
+                  <path d="M184 140 C214 112 234 114 242 134 C218 146 196 148 184 140 Z" fill="#234e3e"/>
+                </g>
+
+                <!-- Left Blush Lily -->
+                <g class="bloom-part" style="--d:0.22s" transform="translate(82, 152) rotate(-26)">
+                  <path d="M0 0 C-18 -26 -8 -44 0 -48 C8 -44 18 -26 0 0 Z" fill="url(#lilyGrad)"/>
+                  <path d="M0 0 C-26 -14 -36 2 -32 14 C-18 16 -6 10 0 0 Z" fill="url(#lilyGrad)" opacity="0.92"/>
+                  <path d="M0 0 C26 -14 36 2 32 14 C18 16 6 10 0 0 Z" fill="url(#lilyGrad)" opacity="0.92"/>
+                  <circle cx="0" cy="-14" r="3" fill="#ffd28a"/>
+                  <circle cx="-6" cy="-10" r="2.2" fill="#ffd28a"/>
+                  <circle cx="6" cy="-10" r="2.2" fill="#ffd28a"/>
+                </g>
+
+                <!-- Right Blush Lily -->
+                <g class="bloom-part" style="--d:0.32s" transform="translate(218, 154) rotate(26)">
+                  <path d="M0 0 C-18 -26 -8 -44 0 -48 C8 -44 18 -26 0 0 Z" fill="url(#lilyGrad)"/>
+                  <path d="M0 0 C-26 -14 -36 2 -32 14 C-18 16 -6 10 0 0 Z" fill="url(#lilyGrad)" opacity="0.92"/>
+                  <path d="M0 0 C26 -14 36 2 32 14 C18 16 6 10 0 0 Z" fill="url(#lilyGrad)" opacity="0.92"/>
+                  <circle cx="0" cy="-14" r="3" fill="#ffd28a"/>
+                  <circle cx="-6" cy="-10" r="2.2" fill="#ffd28a"/>
+                  <circle cx="6" cy="-10" r="2.2" fill="#ffd28a"/>
+                </g>
+
+                <!-- Back Left Rose -->
+                <g class="bloom-part" style="--d:0.42s" transform="translate(108, 120)">
+                  <circle cx="0" cy="0" r="28" fill="url(#roseDark)"/>
+                  <path d="M-20 -4 C-16 -24 16 -24 20 -4 C12 -14 -12 -14 -20 -4 Z" fill="#ff85b3" opacity="0.55"/>
+                  <path d="M-14 6 C-18 -10 4 -18 14 -2 C6 12 -10 14 -14 6 Z" fill="#ff2a85" opacity="0.82"/>
+                  <path d="M-6 2 C-8 -6 4 -10 7 -1 C4 6 -4 6 -6 2 Z" fill="#ffd1e3" opacity="0.72"/>
+                </g>
+
+                <!-- Back Right Rose -->
+                <g class="bloom-part" style="--d:0.54s" transform="translate(194, 122)">
+                  <circle cx="0" cy="0" r="27" fill="url(#roseDark)"/>
+                  <path d="M-19 -4 C-15 -22 15 -22 19 -4 C11 -13 -11 -13 -19 -4 Z" fill="#ff85b3" opacity="0.55"/>
+                  <path d="M-13 6 C-16 -10 4 -17 13 -2 C5 11 -9 13 -13 6 Z" fill="#ff2a85" opacity="0.82"/>
+                  <path d="M-5 2 C-7 -6 4 -9 7 -1 C4 6 -4 6 -5 2 Z" fill="#ffd1e3" opacity="0.72"/>
+                </g>
+
+                <!-- Hero Center Midnight Rose -->
+                <g class="bloom-part" style="--d:0.68s" transform="translate(150, 102)">
+                  <ellipse cx="-16" cy="8" rx="22" ry="18" fill="#880e4f"/>
+                  <ellipse cx="16" cy="8" rx="22" ry="18" fill="#9d174d"/>
+                  <circle cx="0" cy="-2" r="31" fill="url(#roseBright)"/>
+                  <path d="M-24 -6 C-18 -30 18 -30 24 -6 C12 -18 -12 -18 -24 -6 Z" fill="#ffd1e3" opacity="0.48"/>
+                  <path d="M-18 8 C-22 -14 8 -22 18 -2 C8 16 -12 18 -18 8 Z" fill="#e11d48" opacity="0.86"/>
+                  <path d="M-10 4 C-12 -10 8 -14 11 -1 C7 10 -6 11 -10 4 Z" fill="#ff85b3" opacity="0.9"/>
+                  <path d="M-4 1 C-5 -5 4 -7 5 -1 C3 4 -3 4 -4 1 Z" fill="#fff0f6"/>
+                </g>
+
+                <!-- Baby's Breath Sparkles -->
+                <g class="bloom-part" style="--d:0.82s" fill="#ffd1e3">
+                  <circle cx="72" cy="108" r="3"/><circle cx="80" cy="96" r="2.2"/>
+                  <circle cx="228" cy="108" r="3"/><circle cx="220" cy="95" r="2.2"/>
+                  <circle cx="150" cy="58" r="2.8"/><circle cx="132" cy="66" r="2"/>
+                  <circle cx="168" cy="66" r="2"/>
+                </g>
+
+                <!-- Animated Wrapped Silk Scarf & Bow -->
+                <g id="scarfWrapGroup" class="scarf-wrap-group">
+                  <!-- Flowing Scarf Tails -->
+                  <path class="scarf-tail" data-scarf-fill d="M138 228 C122 252 108 276 98 304 L118 298 C126 274 138 254 148 232 Z" fill="#e11d48" opacity="0.92"/>
+                  <path class="scarf-tail" data-scarf-fill d="M162 228 C178 252 192 278 202 304 L182 298 C174 274 162 254 152 232 Z" fill="#e11d48" opacity="0.86"/>
+                  <!-- Wrapped Silk Band around Stems -->
+                  <rect data-scarf-fill x="124" y="206" width="52" height="28" rx="11" fill="#e11d48"/>
+                  <path d="M126 214 Q150 220 174 214" stroke="rgba(255,255,255,0.34)" stroke-width="2" fill="none"/>
+                  <path d="M126 226 Q150 232 174 226" stroke="rgba(0,0,0,0.28)" stroke-width="2" fill="none"/>
+                  <!-- Silk Bow Loops -->
+                  <path data-scarf-fill d="M148 220 C122 196 102 212 110 228 C118 242 138 232 148 222 Z" fill="#e11d48" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                  <path data-scarf-fill d="M152 220 C178 196 198 212 190 228 C182 242 162 232 152 222 Z" fill="#e11d48" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                  <!-- Center Silk Knot -->
+                  <ellipse data-scarf-fill cx="150" cy="221" rx="11" ry="9.5" fill="#e11d48" stroke="rgba(255,255,255,0.42)" stroke-width="1.2"/>
+                </g>
+              </g>
+            </svg>
+
+            <!-- 3 Scarf Shade Choices -->
+            <div class="swatch-row" role="radiogroup" aria-label="Scarf Shade">
+              <button class="swatch-btn active" data-color="#e11d48" data-name="Mikasa Crimson">
+                <span class="swatch-dot" style="background:#e11d48;color:#e11d48"></span>
+                Mikasa Crimson
+              </button>
+              <button class="swatch-btn" data-color="#ff2a85" data-name="Electric Rose">
+                <span class="swatch-dot" style="background:#ff2a85;color:#ff2a85"></span>
+                Electric Rose
+              </button>
+              <button class="swatch-btn" data-color="#ff85b3" data-name="Soft Blush">
+                <span class="swatch-dot" style="background:#ff85b3;color:#ff85b3"></span>
+                Soft Blush
+              </button>
+            </div>
+
+            <!-- Interactive Drag / Tap to Wrap Scarf -->
+            <div class="wrap-track" id="wrapTrack" aria-label="Drag or tap to wrap scarf around stems">
+              <div class="wrap-fill" id="wrapFill"></div>
+              <div class="wrap-thumb" id="wrapThumb">&#10047;</div>
+              <span class="wrap-label" id="wrapLabel">Slide or tap to wrap scarf &rarr;</span>
+            </div>
+
+            <p class="scarf-quote" id="scarfQuote">
+              "I'll wrap this around you, as many times as you want."
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: WINGS OF FREEDOM VINYL TURNTABLE -->
+      <section class="chapter" id="chapter-2" aria-label="Chapter 3: Wings of Freedom Vinyl Turntable">
+        <div class="glass-card">
+          <div class="chap-header">
+            <div class="chap-num">Chapter III &bull; Midnight Soundtrack</div>
+            <h2 class="chap-title">"Wings of Freedom" Turntable</h2>
+            <p class="chap-hint">Drop the needle for a quiet midnight melody</p>
+          </div>
+
+          <div class="turntable-deck" id="turntableDeck">
+            <div class="platter-area">
+              <div class="vinyl-disc" id="vinylDisc">
+                <div class="vinyl-label">
+                  <!-- Stylized Pink & Silver Wings of Freedom Emblem -->
+                  <svg viewBox="0 0 80 80" width="58" height="58" fill="none" aria-hidden="true">
+                    <path d="M40 8 L64 17 V42 C64 58 53 68 40 72 C27 68 16 58 16 42 V17 L40 8 Z" fill="rgba(255,42,133,0.16)" stroke="#ffd1e3" stroke-width="1.6"/>
+                    <!-- Left Silver Wing -->
+                    <path d="M38 58 C27 50 20 39 19 25 C25 29 31 33 38 40 Z" fill="#e2e8f0"/>
+                    <path d="M38 52 C30 45 25 37 24 28 C29 32 34 35 38 41 Z" fill="#cbd5e1"/>
+                    <!-- Right Pink Wing -->
+                    <path d="M42 58 C53 50 60 39 61 25 C55 29 49 33 42 40 Z" fill="#ff2a85"/>
+                    <path d="M42 52 C50 45 55 37 56 28 C51 32 46 35 42 41 Z" fill="#ff85b3"/>
+                  </svg>
+                  <div class="vinyl-spindle"></div>
+                </div>
+              </div>
+              <div class="vinyl-gloss"></div>
+
+              <!-- Articulated Tonearm -->
+              <svg class="tonearm-assembly" viewBox="0 0 72 164" fill="none" aria-hidden="true">
+                <circle cx="48" cy="22" r="14" fill="#25132d" stroke="#ff85b3" stroke-width="2"/>
+                <circle cx="48" cy="22" r="6" fill="#ffd1e3"/>
+                <path d="M48 22 L44 102 L26 138" stroke="#d8c3d4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="17" y="132" width="14" height="22" rx="4" transform="rotate(26 24 143)" fill="#ff2a85" stroke="#ffd1e3" stroke-width="1.2"/>
+                <circle cx="20" cy="151" r="2.8" fill="#ffd1e3"/>
+              </svg>
+            </div>
+
+            <!-- Live Pink Audio-Reactive Equalizer -->
+            <div class="eq-wrap" id="eqWrap" aria-hidden="true"></div>
+
+            <div class="player-controls">
+              <button class="btn-rose" id="playVinylBtn">&#9654;&nbsp; Play Midnight Record</button>
+            </div>
+            <div class="track-meta" id="trackMeta">
+              Ready &bull; <strong>Song3.mp3</strong> (with ambient synth fallback)
+            </div>
+          </div>
+
+          <audio id="songAudio" src="Song3.mp3" loop preload="metadata"></audio>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: FROSTED MIST WIPE — URDU SHAYARI -->
+      <section class="chapter" id="chapter-3" aria-label="Chapter 4: Frosted Mist Wipe Urdu Shayari">
+        <div class="glass-card">
+          <div class="chap-header">
+            <div class="chap-num">Chapter IV &bull; Written in Midnight Dew</div>
+            <h2 class="chap-title">Wipe Away the Frosted Mist</h2>
+            <p class="chap-hint">Gently rub the rose glass with your finger or cursor</p>
+          </div>
+
+          <div class="mist-frame" id="mistFrame">
+            <div class="shayari-content">
+              <svg class="shayari-ornament" viewBox="0 0 120 18" fill="none" aria-hidden="true">
+                <path d="M4 9 H46 M74 9 H116" stroke="#ff85b3" stroke-width="1" opacity="0.65"/>
+                <path d="M60 2 L66 9 L60 16 L54 9 Z" fill="#ff2a85"/>
+                <circle cx="48" cy="9" r="2" fill="#ffd1e3"/>
+                <circle cx="72" cy="9" r="2" fill="#ffd1e3"/>
+              </svg>
+              <p class="shayari-lines">
+                Is zaalim si duniya mein ek tera hi sukoon kaafi hai,<br/>
+                Har toofan se ladne ko tera ek junoon kaafi hai,<br/>
+                Chaand bhi sharma jaye teri is saadgi ke aage,<br/>
+                Meri har manzil ke liye bas tera hona kaafi hai.
+              </p>
+              <div class="shayari-sign">— Always yours, IQ</div>
+            </div>
+            <canvas id="mistCanvas"></canvas>
+          </div>
+
+          <div class="mist-actions">
+            <span id="mistStatus">Mist cleared: 0%</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-ghost" id="revealMistBtn">Reveal All</button>
+              <button class="btn-ghost" id="refrostBtn">Re-frost</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: CHIBI EREN & MIKASA PLUSHIES + SKY LANTERNS -->
+      <section class="chapter" id="chapter-4" aria-label="Chapter 5: Chibi Eren and Mikasa Plushies and Sky Lanterns">
+        <div class="glass-card sky-card">
+          <div class="chap-header">
+            <div class="chap-num">Chapter V &bull; Under the Hilltop Tree</div>
+            <h2 class="chap-title">Eren, Mikasa &amp; Sky Lanterns</h2>
+            <p class="chap-hint">Tap the plushies to squish &amp; bounce, or release lanterns into the sky</p>
+          </div>
+
+          <div class="plushie-stage">
+            <!-- Chibi Eren Plushie -->
+            <div class="plushie-box" id="erenBox" role="button" tabindex="0" aria-label="Tap Chibi Eren plushie">
+              <div class="plushie-svg-wrap" id="erenWrap">
+                <svg viewBox="0 0 150 175" fill="none">
+                  <!-- Plush Shadow -->
+                  <ellipse cx="75" cy="162" rx="44" ry="9" fill="rgba(0,0,0,0.45)"/>
+                  <!-- Sitting Plush Boots/Feet -->
+                  <ellipse cx="52" cy="154" rx="14" ry="9" fill="#3a231c" stroke="#23120e" stroke-width="2"/>
+                  <ellipse cx="98" cy="154" rx="14" ry="9" fill="#3a231c" stroke="#23120e" stroke-width="2"/>
+                  <!-- Body & Green Survey Corps Cloak -->
+                  <path d="M38 112 C34 134 40 154 75 154 C110 154 116 134 112 112 C102 104 48 104 38 112 Z" fill="#1e563b" stroke="#0f3322" stroke-width="2.2"/>
+                  <!-- Inner Cream Shirt -->
+                  <path d="M62 108 L75 144 L88 108 Z" fill="#f3e5dc"/>
+                  <!-- Cloak Hood & Gold Clasp -->
+                  <path d="M40 108 Q75 124 110 108" stroke="#2c7552" stroke-width="6" stroke-linecap="round" fill="none"/>
+                  <circle cx="75" cy="116" r="4.5" fill="#ffd28a" stroke="#9a6b24" stroke-width="1.2"/>
+                  <!-- Mini Wings emblem on cloak -->
+                  <path d="M51 128 L57 124 L56 133 Z" fill="#ffd1e3" opacity="0.85"/>
+                  <path d="M58 128 L52 124 L53 133 Z" fill="#ff85b3" opacity="0.85"/>
+                  <!-- Cute Plush Arms -->
+                  <ellipse cx="38" cy="126" rx="10" ry="14" transform="rotate(18 38 126)" fill="#1e563b" stroke="#0f3322" stroke-width="2"/>
+                  <ellipse cx="112" cy="126" rx="10" ry="14" transform="rotate(-18 112 126)" fill="#1e563b" stroke="#0f3322" stroke-width="2"/>
+                  <!-- Hair Back -->
+                  <path d="M26 70 C24 36 46 18 75 18 C104 18 126 36 124 70 C125 88 116 102 106 106 L44 106 C34 102 25 88 26 70 Z" fill="#3a251d"/>
+                  <!-- Chibi Face -->
+                  <ellipse cx="75" cy="74" rx="40" ry="36" fill="#ffe4d6" stroke="#e4b7a5" stroke-width="1.8"/>
+                  <!-- Rosy Pink Blush -->
+                  <ellipse cx="49" cy="84" rx="8.5" ry="4.5" fill="#ff85b3" opacity="0.58"/>
+                  <ellipse cx="101" cy="84" rx="8.5" ry="4.5" fill="#ff85b3" opacity="0.58"/>
+                  <!-- Glossy Emerald-Teal Eyes -->
+                  <ellipse cx="56" cy="73" rx="8.5" ry="10.5" fill="#133d38"/>
+                  <ellipse cx="56" cy="75" rx="6.5" ry="7.5" fill="#2fa891"/>
+                  <circle cx="53" cy="69" r="3.2" fill="#fff"/>
+                  <circle cx="59" cy="78" r="1.6" fill="#ffd1e3"/>
+                  <ellipse cx="94" cy="73" rx="8.5" ry="10.5" fill="#133d38"/>
+                  <ellipse cx="94" cy="75" rx="6.5" ry="7.5" fill="#2fa891"/>
+                  <circle cx="91" cy="69" r="3.2" fill="#fff"/>
+                  <circle cx="97" cy="78" r="1.6" fill="#ffd1e3"/>
+                  <!-- Soft Happy Smile -->
+                  <path d="M69 87 Q75 93 81 87" stroke="#80473c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                  <!-- Messy Eren Front Bangs -->
+                  <path d="M33 64 C35 34 52 22 75 22 C98 22 115 34 117 64 C110 52 104 48 99 64 C94 48 86 44 76 62 C68 44 58 46 52 64 C47 50 40 52 33 64 Z" fill="#492e24"/>
+                  <!-- Plush Stitch Accent -->
+                  <path d="M68 24 L74 28 M76 23 L82 27" stroke="#7d5648" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+                </svg>
+              </div>
+              <span class="plushie-name">Eren</span>
+            </div>
+
+            <!-- Chibi Mikasa Plushie -->
+            <div class="plushie-box" id="mikasaBox" role="button" tabindex="0" aria-label="Tap Chibi Mikasa plushie">
+              <div class="plushie-svg-wrap" id="mikasaWrap">
+                <svg viewBox="0 0 150 175" fill="none">
+                  <!-- Plush Shadow -->
+                  <ellipse cx="75" cy="162" rx="44" ry="9" fill="rgba(0,0,0,0.45)"/>
+                  <!-- Sitting Plush Boots -->
+                  <ellipse cx="52" cy="154" rx="14" ry="9" fill="#2c1922" stroke="#180c12" stroke-width="2"/>
+                  <ellipse cx="98" cy="154" rx="14" ry="9" fill="#2c1922" stroke="#180c12" stroke-width="2"/>
+                  <!-- Survey Jacket & Skirt -->
+                  <path d="M40 112 C36 134 42 154 75 154 C108 154 114 134 110 112 Z" fill="#7c5540" stroke="#4a3124" stroke-width="2.2"/>
+                  <path d="M58 114 L75 150 L92 114 Z" fill="#fff2f7"/>
+                  <!-- Cute Plush Arms -->
+                  <ellipse cx="39" cy="126" rx="10" ry="14" transform="rotate(18 39 126)" fill="#7c5540" stroke="#4a3124" stroke-width="2"/>
+                  <ellipse cx="111" cy="126" rx="10" ry="14" transform="rotate(-18 111 126)" fill="#7c5540" stroke="#4a3124" stroke-width="2"/>
+                  <!-- Mikasa Midnight Bob Hair Back -->
+                  <path d="M24 72 C22 34 45 18 75 18 C105 18 128 34 126 72 C126 96 118 112 106 114 L44 114 C32 112 24 96 24 72 Z" fill="#18121f"/>
+                  <!-- Subtle Pink Rim Highlight on Hair -->
+                  <path d="M36 40 Q75 24 114 40" stroke="#ff85b3" stroke-width="2.2" opacity="0.32" stroke-linecap="round"/>
+                  <!-- Chibi Face -->
+                  <ellipse cx="75" cy="74" rx="40" ry="35" fill="#ffe8df" stroke="#e4b7a5" stroke-width="1.8"/>
+                  <!-- Rosy Pink Blush -->
+                  <ellipse cx="48" cy="83" rx="9" ry="4.8" fill="#ff2a85" opacity="0.36"/>
+                  <ellipse cx="102" cy="83" rx="9" ry="4.8" fill="#ff2a85" opacity="0.36"/>
+                  <!-- Glossy Dark Silver-Plum Eyes -->
+                  <ellipse cx="56" cy="73" rx="8.5" ry="10.2" fill="#171321"/>
+                  <ellipse cx="56" cy="75" rx="6.2" ry="7.2" fill="#4d4460"/>
+                  <circle cx="53" cy="69" r="3.2" fill="#fff"/>
+                  <circle cx="59" cy="78" r="1.6" fill="#ffd1e3"/>
+                  <ellipse cx="94" cy="73" rx="8.5" ry="10.2" fill="#171321"/>
+                  <ellipse cx="94" cy="75" rx="6.2" ry="7.2" fill="#4d4460"/>
+                  <circle cx="91" cy="69" r="3.2" fill="#fff"/>
+                  <circle cx="97" cy="78" r="1.6" fill="#ffd1e3"/>
+                  <!-- Gentle Warm Smile -->
+                  <path d="M70 86 Q75 90 80 86" stroke="#854a42" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  <!-- Mikasa Sleek Bangs -->
+                  <path d="M31 68 C33 34 52 22 75 22 C98 22 117 34 119 68 C111 55 103 52 97 65 C91 50 83 48 75 64 C67 48 59 50 53 65 C47 52 39 55 31 68 Z" fill="#1f1728"/>
+                  <!-- Iconic Crimson Scarf Cozily Wrapped Around Chin -->
+                  <path d="M40 98 C44 118 106 118 110 98 C104 92 46 92 40 98 Z" fill="#e11d48" stroke="#9f1239" stroke-width="2"/>
+                  <path d="M44 104 Q75 113 106 104" stroke="#ff85b3" stroke-width="1.6" opacity="0.5" fill="none"/>
+                  <!-- Flowing Scarf End with Fringe -->
+                  <path d="M84 108 L98 108 L104 138 L86 138 Z" fill="#e11d48" stroke="#9f1239" stroke-width="1.8"/>
+                  <path d="M88 138 L88 144 M94 138 L94 145 M100 138 L100 144" stroke="#ff85b3" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="plushie-name">Mikasa</span>
+            </div>
+          </div>
+
+          <div class="speech-box">
+            <div class="speech-speaker" id="speechSpeaker">Midnight Garden</div>
+            <div class="speech-text" id="speechText">Tap Eren or Mikasa for a sweet message for IQ...</div>
+          </div>
+
+          <div class="lantern-bar">
+            <span class="lantern-count" id="lanternCount">&#10022; Sky Lanterns Lit: 0</span>
+            <button class="btn-rose" id="releaseLanternBtn" style="padding:10px 18px;font-size:0.82rem;">
+              Release Sky Lantern &#10023;
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Chapter Navigation -->
+    <footer class="bottom-bar">
+      <button class="nav-btn" id="prevBtn" disabled>&larr; Prev</button>
+      <div class="chap-caption" id="chapCaption">Chapter 1 of 5</div>
+      <button class="nav-btn" id="nextBtn">Next &rarr;</button>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         1. 60FPS MIDNIGHT AOT HILLTOP GARDEN CANVAS ENGINE
+         ===================================================================== */
+      const bgCanvas = document.getElementById('bgCanvas');
+      const ctx = bgCanvas.getContext('2d', { alpha: false });
+
+      let W = 0, H = 0, DPR = 1;
+      let time = 0;
+
+      const stars = [];
+      const petals = [];
+      const trailParticles = [];
+      const lanterns = [];
+      const grassBlades = [];
+      const wildflowers = [];
+
+      const PETAL_COLORS = ['#ff2a85', '#ff85b3', '#ffd1e3', '#e11d48'];
+      const FLOWER_COLORS = ['#ff2a85', '#e11d48', '#ff85b3', '#ffd1e3'];
+
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function resizeBg() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        bgCanvas.width = Math.floor(W * DPR);
+        bgCanvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        initSceneGeometry();
+      }
+
+      function initSceneGeometry() {
+        stars.length = 0;
+        const starCount = Math.min(110, Math.floor((W * H) / 9000) + 42);
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H * 0.68,
+            r: rand(0.6, 2.0),
+            phase: rand(0, Math.PI * 2),
+            speed: rand(0.8, 2.5),
+            tint: Math.random() > 0.72 ? '#ffd1e3' : '#fff8fc'
+          });
+        }
+
+        if (petals.length === 0) {
+          for (let i = 0; i < 28; i++) {
+            petals.push(createPetal(true));
+          }
+        }
+
+        // Foreground swaying grass blades
+        grassBlades.length = 0;
+        const bladeCount = Math.min(95, Math.floor(W / 10) + 28);
+        for (let i = 0; i < bladeCount; i++) {
+          const x = (i / bladeCount) * W + rand(-8, 8);
+          grassBlades.push({
+            x,
+            h: rand(26, 62),
+            lean: rand(-10, 10),
+            phase: rand(0, Math.PI * 2),
+            width: rand(1.4, 2.8)
+          });
+        }
+
+        // Pink & crimson wildflowers along bottom ridge
+        wildflowers.length = 0;
+        const flowerCount = Math.min(34, Math.floor(W / 28) + 12);
+        for (let i = 0; i < flowerCount; i++) {
+          wildflowers.push({
+            x: rand(10, W - 10),
+            h: rand(28, 66),
+            r: rand(3.2, 5.8),
+            color: FLOWER_COLORS[i % FLOWER_COLORS.length],
+            phase: rand(0, Math.PI * 2)
+          });
+        }
+      }
+
+      function createPetal(randomY = false) {
+        return {
+          x: rand(-20, W + 40),
+          y: randomY ? rand(0, H) : rand(-40, -10),
+          vx: rand(-0.7, -0.18),
+          vy: rand(0.45, 1.15),
+          size: rand(4.5, 9.5),
+          angle: rand(0, Math.PI * 2),
+          spin: rand(-0.028, 0.028),
+          swayAmp: rand(0.3, 1.1),
+          swayPhase: rand(0, Math.PI * 2),
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+          alpha: rand(0.45, 0.88)
+        };
+      }
+
+      function burstPetals(cx, cy, count = 22) {
+        for (let i = 0; i < count; i++) {
+          const ang = rand(-Math.PI, 0);
+          const spd = rand(1.4, 4.4);
+          petals.push({
+            x: cx + rand(-24, 24),
+            y: cy + rand(-12, 12),
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.6,
+            size: rand(5.5, 10.5),
+            angle: rand(0, Math.PI * 2),
+            spin: rand(-0.07, 0.07),
+            swayAmp: rand(0.4, 1.2),
+            swayPhase: rand(0, Math.PI * 2),
+            color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+            alpha: 0.95,
+            burst: true
+          });
+        }
+        if (petals.length > 90) petals.splice(0, petals.length - 90);
+      }
+
+      function spawnTrail(x, y, count = 2, pinkBoost = false) {
+        for (let i = 0; i < count; i++) {
+          if (trailParticles.length > 95) trailParticles.shift();
+          trailParticles.push({
+            x: x + rand(-4, 4),
+            y: y + rand(-4, 4),
+            vx: rand(-0.55, 0.55),
+            vy: rand(-1.1, -0.2),
+            r: rand(1.4, 3.2),
+            life: 1,
+            decay: rand(0.022, 0.042),
+            color: pinkBoost
+              ? (Math.random() > 0.35 ? '#ff2a85' : '#ffd1e3')
+              : (Math.random() > 0.45 ? '#ffd28a' : '#ff85b3')
+          });
+        }
+      }
+
+      function spawnSkyLantern(startX) {
+        const ridgeY = H * 0.84;
+        const x = typeof startX === 'number' ? startX : rand(W * 0.14, W * 0.86);
+        lanterns.push({
+          x,
+          y: ridgeY + rand(-10, 18),
+          vx: rand(-0.22, 0.22),
+          vy: rand(-0.78, -0.45),
+          size: rand(14, 22),
+          phase: rand(0, Math.PI * 2),
+          flicker: rand(0, Math.PI * 2),
+          alpha: 0
+        });
+        if (lanterns.length > 28) lanterns.shift();
+      }
+
+      // Hilltop ridge height helper
+      function getHillY(x) {
+        const nx = x / Math.max(W, 1);
+        const crest = Math.exp(-Math.pow((nx - 0.74) / 0.34, 2)) * Math.min(H * 0.14, 115);
+        const gentle = Math.sin(nx * Math.PI * 1.4) * 14;
+        return H * 0.88 - crest - gentle;
+      }
+
+      function drawAoTHilltopTree(t) {
+        const treeX = W * 0.75;
+        const baseY = getHillY(treeX) + 12;
+        const scale = Math.min(W / 540, H / 720, 1.32);
+        const s = Math.max(scale, 0.62);
+        const sway = Math.sin(t * 0.9) * 3.5 * s;
+
+        ctx.save();
+        ctx.translate(treeX, baseY);
+
+        // Soft moonlight rim glow behind the canopy
+        const canopyGlow = ctx.createRadialGradient(sway, -155 * s, 12 * s, sway, -150 * s, 140 * s);
+        canopyGlow.addColorStop(0, 'rgba(255, 133, 179, 0.14)');
+        canopyGlow.addColorStop(0.6, 'rgba(255, 42, 133, 0.05)');
+        canopyGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = canopyGlow;
+        ctx.beginPath();
+        ctx.arc(sway, -155 * s, 140 * s, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Gnarled iconic AoT Hilltop Tree trunk & roots
+        ctx.fillStyle = '#09040e';
+        ctx.beginPath();
+        ctx.moveTo(-26 * s, 12);
+        ctx.quadraticCurveTo(-14 * s, -22 * s, -12 * s, -68 * s);
+        ctx.quadraticCurveTo(-11 * s, -108 * s, -28 * s + sway * 0.5, -142 * s);
+        ctx.lineTo(-14 * s + sway * 0.5, -145 * s);
+        ctx.quadraticCurveTo(-2 * s, -116 * s, 4 * s + sway * 0.6, -152 * s);
+        ctx.lineTo(18 * s + sway * 0.6, -148 * s);
+        ctx.quadraticCurveTo(14 * s, -112 * s, 32 * s + sway * 0.5, -138 * s);
+        ctx.lineTo(42 * s + sway * 0.5, -130 * s);
+        ctx.quadraticCurveTo(18 * s, -98 * s, 15 * s, -60 * s);
+        ctx.quadraticCurveTo(18 * s, -18 * s, 32 * s, 12);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sprawling organic canopy clusters
+        const puffs = [
+          [-56, -146, 44], [-22, -172, 52], [22, -176, 54],
+          [60, -148, 44], [0, -196, 46], [-74, -124, 30],
+          [78, -126, 30], [-36, -134, 36], [38, -134, 36]
+        ];
+        ctx.fillStyle = '#0b0412';
+        for (let i = 0; i < puffs.length; i++) {
+          const [px, py, pr] = puffs[i];
+          const localSway = sway * (0.7 + (i % 3) * 0.22);
+          ctx.beginPath();
+          ctx.arc(px * s + localSway, py * s, pr * s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Delicate pink moonlight edge highlight on upper foliage
+        ctx.strokeStyle = 'rgba(255, 133, 179, 0.22)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(-22 * s + sway, -172 * s, 51 * s, Math.PI * 1.1, Math.PI * 1.65);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(22 * s + sway, -176 * s, 53 * s, Math.PI * 1.25, Math.PI * 1.85);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function renderBackground(dt) {
+        time += dt;
+
+        // 1. Deep Obsidian to Dark Plum Sky
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+        skyGrad.addColorStop(0, '#07040a');
+        skyGrad.addColorStop(0.55, '#12061a');
+        skyGrad.addColorStop(0.86, '#1a0921');
+        skyGrad.addColorStop(1, '#220a28');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Faint ethereal "Paths" nebula streak
+        const neb = ctx.createRadialGradient(W * 0.5, H * 0.24, 10, W * 0.5, H * 0.28, W * 0.65);
+        neb.addColorStop(0, 'rgba(255, 42, 133, 0.085)');
+        neb.addColorStop(0.5, 'rgba(130, 32, 108, 0.05)');
+        neb.addColorStop(1, 'rgba(7, 4, 10, 0)');
+        ctx.fillStyle = neb;
+        ctx.fillRect(0, 0, W, H * 0.78);
+
+        // 2. Twinkling Stars
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          const alpha = 0.28 + 0.68 * (0.5 + 0.5 * Math.sin(time * st.speed + st.phase));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = st.tint;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // 3. Soft Glowing Blush Moon
+        const moonX = W * 0.2;
+        const moonY = Math.max(88, H * 0.16);
+        const moonR = Math.min(38, Math.max(24, W * 0.055));
+        const moonPulse = 1 + Math.sin(time * 0.8) * 0.04;
+
+        const moonHalo = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 4.2 * moonPulse);
+        moonHalo.addColorStop(0, 'rgba(255, 209, 227, 0.34)');
+        moonHalo.addColorStop(0.35, 'rgba(255, 133, 179, 0.14)');
+        moonHalo.addColorStop(1, 'rgba(255, 42, 133, 0)');
+        ctx.fillStyle = moonHalo;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 4.2 * moonPulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        const moonDisk = ctx.createRadialGradient(moonX - moonR * 0.25, moonY - moonR * 0.25, 2, moonX, moonY, moonR);
+        moonDisk.addColorStop(0, '#fff7fb');
+        moonDisk.addColorStop(0.65, '#ffd1e3');
+        moonDisk.addColorStop(1, '#ff99c2');
+        ctx.fillStyle = moonDisk;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle lunar shading
+        ctx.fillStyle = 'rgba(166, 124, 148, 0.16)';
+        ctx.beginPath();
+        ctx.arc(moonX + moonR * 0.24, moonY - moonR * 0.12, moonR * 0.22, 0, Math.PI * 2);
+        ctx.arc(moonX - moonR * 0.18, moonY + moonR * 0.28, moonR * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 4. Floating Pink & Gold Sky Lanterns (RISING BEHIND THE HILLTOP TREE)
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const l = lanterns[i];
+          l.y += l.vy;
+          l.x += l.vx + Math.sin(time * 1.1 + l.phase) * 0.25;
+          l.alpha = Math.min(1, l.alpha + 0.025);
+          if (l.y < -60) {
+            lanterns.splice(i, 1);
+            continue;
+          }
+
+          const flick = 0.88 + 0.12 * Math.sin(time * 9 + l.flicker);
+          const glow = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.size * 2.7);
+          glow.addColorStop(0, `rgba(255, 224, 150, ${0.55 * l.alpha * flick})`);
+          glow.addColorStop(0.45, `rgba(255, 85, 155, ${0.28 * l.alpha * flick})`);
+          glow.addColorStop(1, 'rgba(255, 42, 133, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(l.x, l.y, l.size * 2.7, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Lantern paper body
+          ctx.save();
+          ctx.globalAlpha = l.alpha;
+          ctx.translate(l.x, l.y);
+          ctx.rotate(Math.sin(time * 1.3 + l.phase) * 0.07);
+          const lw = l.size * 0.72;
+          const lh = l.size;
+          const bodyGrad = ctx.createLinearGradient(0, -lh * 0.5, 0, lh * 0.5);
+          bodyGrad.addColorStop(0, '#ff4d97');
+          bodyGrad.addColorStop(0.55, '#ff9ec4');
+          bodyGrad.addColorStop(1, '#ffe49e');
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath();
+          ctx.moveTo(-lw * 0.65, -lh * 0.5);
+          ctx.quadraticCurveTo(-lw, 0, -lw * 0.45, lh * 0.5);
+          ctx.lineTo(lw * 0.45, lh * 0.5);
+          ctx.quadraticCurveTo(lw, 0, lw * 0.65, -lh * 0.5);
+          ctx.closePath();
+          ctx.fill();
+
+          // Warm inner flame dot
+          ctx.fillStyle = '#fff9db';
+          ctx.beginPath();
+          ctx.arc(0, lh * 0.25, l.size * 0.16 * flick, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 5. Distant Soft Ridge
+        ctx.fillStyle = '#110618';
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (let x = 0; x <= W + 20; x += 24) {
+          const y = H * 0.87 - Math.sin((x / W) * Math.PI * 1.8 + 0.6) * 26;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fill();
+
+        // 6. Iconic AoT Hilltop Tree + Main Grassy Ridge
+        drawAoTHilltopTree(time);
+
+        ctx.fillStyle = '#08030c';
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (let x = 0; x <= W + 20; x += 18) {
+          ctx.lineTo(x, getHillY(x));
+        }
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fill();
+
+        // 7. Swaying Foreground Grass Blades
+        ctx.strokeStyle = '#15081e';
+        for (let i = 0; i < grassBlades.length; i++) {
+          const g = grassBlades[i];
+          const base = H + 2;
+          const sway = Math.sin(time * 1.8 + g.phase) * 8 + g.lean;
+          ctx.lineWidth = g.width;
+          ctx.beginPath();
+          ctx.moveTo(g.x, base);
+          ctx.quadraticCurveTo(g.x + sway * 0.4, base - g.h * 0.55, g.x + sway, base - g.h);
+          ctx.stroke();
+        }
+
+        // 8. Swaying Pink & Crimson Wildflowers
+        for (let i = 0; i < wildflowers.length; i++) {
+          const f = wildflowers[i];
+          const base = H + 2;
+          const sway = Math.sin(time * 1.65 + f.phase) * 9;
+          const fx = f.x + sway;
+          const fy = base - f.h;
+
+          ctx.strokeStyle = '#24132f';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(f.x, base);
+          ctx.quadraticCurveTo(f.x + sway * 0.45, base - f.h * 0.5, fx, fy);
+          ctx.stroke();
+
+          ctx.fillStyle = f.color;
+          ctx.globalAlpha = 0.82;
+          for (let p = 0; p < 4; p++) {
+            const ang = (p * Math.PI) / 2 + time * 0.2;
+            ctx.beginPath();
+            ctx.arc(fx + Math.cos(ang) * f.r * 0.55, fy + Math.sin(ang) * f.r * 0.55, f.r * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#fff0f6';
+          ctx.beginPath();
+          ctx.arc(fx, fy, f.r * 0.32, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // 9. Drifting Pink Rose Petals
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.x += p.vx + Math.sin(time * 1.4 + p.swayPhase) * p.swayAmp;
+          p.y += p.vy;
+          if (p.burst) {
+            p.vy += 0.055;
+            p.vx *= 0.985;
+            p.alpha -= 0.008;
+            if (p.alpha <= 0.02 || p.y > H + 30) {
+              petals.splice(i, 1);
+              continue;
+            }
+          } else if (p.y > H + 24 || p.x < -40) {
+            Object.assign(p, createPetal(false));
+          }
+          p.angle += p.spin;
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size * 0.6);
+          ctx.bezierCurveTo(p.size * 0.65, -p.size * 0.45, p.size * 0.55, p.size * 0.55, 0, p.size * 0.65);
+          ctx.bezierCurveTo(-p.size * 0.55, p.size * 0.55, -p.size * 0.65, -p.size * 0.45, 0, -p.size * 0.6);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 10. Interactive Rose-Gold Pointer Particle Trails
+        for (let i = trailParticles.length - 1; i >= 0; i--) {
+          const tp = trailParticles[i];
+          tp.x += tp.vx;
+          tp.y += tp.vy;
+          tp.life -= tp.decay;
+          if (tp.life <= 0) {
+            trailParticles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = tp.life;
+          ctx.fillStyle = tp.color;
+          ctx.beginPath();
+          ctx.arc(tp.x, tp.y, tp.r * tp.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Pointer move rose-gold particle trail
+      let lastTrailTime = 0;
+      window.addEventListener('pointermove', (e) => {
+        const now = performance.now();
+        if (now - lastTrailTime > 16) {
+          spawnTrail(e.clientX, e.clientY, 2, false);
+          lastTrailTime = now;
+        }
+      }, { passive: true });
+
+      /* =====================================================================
+         2. NAVIGATION & CHAPTER TRANSITIONS
+         ===================================================================== */
+      const chapters = Array.from(document.querySelectorAll('.chapter'));
+      const chapPills = Array.from(document.querySelectorAll('.chap-pill'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const chapCaption = document.getElementById('chapCaption');
+      const introOverlay = document.getElementById('introOverlay');
+      const enterBtn = document.getElementById('enterBtn');
+
+      let currentChapter = 0;
+
+      function goToChapter(index) {
+        if (index < 0 || index >= chapters.length) return;
+        currentChapter = index;
+        chapters.forEach((ch, i) => ch.classList.toggle('active', i === index));
+        chapPills.forEach((pill, i) => pill.classList.toggle('active', i === index));
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === chapters.length - 1;
+        chapCaption.textContent = `Chapter ${index + 1} of ${chapters.length}`;
+
+        if (index === 1) {
+          triggerBouquetBloom();
+        } else if (index === 3) {
+          requestAnimationFrame(() => ensureMistCanvas());
+        } else if (index === 4 && lanternCounter === 0) {
+          // Welcome gentle sky lantern on arrival in Chapter 5
+          releaseLanternWithCounter(W * 0.35);
+          setTimeout(() => releaseLanternWithCounter(W * 0.62), 550);
+        }
+      }
+
+      chapPills.forEach((pill) => {
+        pill.addEventListener('click', () => goToChapter(Number(pill.dataset.chapter)));
+      });
+      prevBtn.addEventListener('click', () => goToChapter(currentChapter - 1));
+      nextBtn.addEventListener('click', () => goToChapter(currentChapter + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (!introOverlay.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') goToChapter(currentChapter + 1);
+        if (e.key === 'ArrowLeft') goToChapter(currentChapter - 1);
+      });
+
+      enterBtn.addEventListener('click', () => {
+        introOverlay.classList.add('hidden');
+        burstPetals(W * 0.5, H * 0.45, 18);
+      });
+
+      /* =====================================================================
+         3. CHAPTER 1: "THE PATHS" STARLIGHT CONSTELLATION
+         ===================================================================== */
+      const STAR_DATA = [
+        { x: 68,  y: 175, text: 'Chaand se bhi pyari' },
+        { x: 138, y: 82,  text: 'Samajhdar as hell' },
+        { x: 214, y: 132, text: 'Is duniya ka sabse pyara sukoon' },
+        { x: 292, y: 66,  text: 'Effortless grace' },
+        { x: 356, y: 158, text: 'My favorite person, IQ' }
+      ];
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const starsGroup = document.getElementById('constellationStars');
+      const beamsGroup = document.getElementById('constellationBeams');
+      const complimentText = document.getElementById('complimentText');
+      const complimentProgress = document.getElementById('complimentProgress');
+
+      const litOrder = [];
+
+      function buildConstellation() {
+        STAR_DATA.forEach((star, idx) => {
+          const g = document.createElementNS(svgNS, 'g');
+          g.classList.add('star-node');
+          g.setAttribute('tabindex', '0');
+          g.setAttribute('role', 'button');
+          g.setAttribute('aria-label', `Star ${idx + 1}`);
+
+          // Touch-friendly invisible hit area
+          const hit = document.createElementNS(svgNS, 'circle');
+          hit.setAttribute('cx', star.x);
+          hit.setAttribute('cy', star.y);
+          hit.setAttribute('r', '26');
+          hit.setAttribute('fill', 'transparent');
+
+          const halo = document.createElementNS(svgNS, 'circle');
+          halo.setAttribute('cx', star.x);
+          halo.setAttribute('cy', star.y);
+          halo.setAttribute('r', '20');
+          halo.setAttribute('fill', 'url(#starHalo)');
+
+          const ring = document.createElementNS(svgNS, 'circle');
+          ring.classList.add('star-pulse-ring');
+          ring.setAttribute('cx', star.x);
+          ring.setAttribute('cy', star.y);
+          ring.setAttribute('r', '10');
+
+          // 4-point star diamond
+          const diamond = document.createElementNS(svgNS, 'path');
+          const d = `M${star.x} ${star.y - 11} L${star.x + 3.4} ${star.y - 3.4} L${star.x + 11} ${star.y} L${star.x + 3.4} ${star.y + 3.4} L${star.x} ${star.y + 11} L${star.x - 3.4} ${star.y + 3.4} L${star.x - 11} ${star.y} L${star.x - 3.4} ${star.y - 3.4} Z`;
+          diamond.setAttribute('d', d);
+          diamond.setAttribute('fill', '#ffd1e3');
+          diamond.setAttribute('filter', 'url(#pinkGlow)');
+
+          g.append(hit, halo, ring, diamond);
+          starsGroup.appendChild(g);
+
+          const activateStar = (ev) => {
+            if (ev && ev.clientX) spawnTrail(ev.clientX, ev.clientY, 10, true);
+            if (!litOrder.includes(idx)) {
+              const prevIdx = litOrder.length > 0 ? litOrder[litOrder.length - 1] : null;
+              litOrder.push(idx);
+              g.classList.add('lit');
+              diamond.setAttribute('fill', '#ffffff');
+
+              if (prevIdx !== null) {
+                connectStars(STAR_DATA[prevIdx], star);
+              }
+            }
+
+            complimentText.style.opacity = '0';
+            complimentText.style.transform = 'translateY(6px)';
+            setTimeout(() => {
+              complimentText.textContent = `"${star.text}"`;
+              complimentText.style.opacity = '1';
+              complimentText.style.transform = 'translateY(0)';
+            }, 140);
+
+            if (litOrder.length === STAR_DATA.length) {
+              complimentProgress.textContent = '5 / 5 Stars Connected • All Paths lead to Iqra';
+              burstPetals(W * 0.5, H * 0.36, 14);
+            } else {
+              complimentProgress.textContent = `${litOrder.length} / 5 Stars Connected`;
+            }
+          };
+
+          g.addEventListener('click', activateStar);
+          g.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              activateStar();
+            }
+          });
+        });
+      }
+
+      function connectStars(a, b) {
+        const lineOuter = document.createElementNS(svgNS, 'line');
+        lineOuter.classList.add('path-beam');
+        lineOuter.setAttribute('x1', a.x);
+        lineOuter.setAttribute('y1', a.y);
+        lineOuter.setAttribute('x2', b.x);
+        lineOuter.setAttribute('y2', b.y);
+
+        const lineCore = document.createElementNS(svgNS, 'line');
+        lineCore.classList.add('path-beam-core');
+        lineCore.setAttribute('x1', a.x);
+        lineCore.setAttribute('y1', a.y);
+        lineCore.setAttribute('x2', b.x);
+        lineCore.setAttribute('y2', b.y);
+
+        beamsGroup.append(lineOuter, lineCore);
+      }
+
+      buildConstellation();
+
+      /* =====================================================================
+         4. CHAPTER 2: ROSE BOUQUET & "WRAP THE SCARF" MECHANIC
+         ===================================================================== */
+      const bouquetSvg = document.getElementById('bouquetSvg');
+      const scarfWrapGroup = document.getElementById('scarfWrapGroup');
+      const scarfFillNodes = Array.from(document.querySelectorAll('[data-scarf-fill]'));
+      const swatchBtns = Array.from(document.querySelectorAll('.swatch-btn'));
+      const wrapTrack = document.getElementById('wrapTrack');
+      const wrapFill = document.getElementById('wrapFill');
+      const wrapThumb = document.getElementById('wrapThumb');
+      const wrapLabel = document.getElementById('wrapLabel');
+      const scarfQuote = document.getElementById('scarfQuote');
+
+      let activeScarfColor = '#e11d48';
+      let isWrapped = false;
+      let draggingWrap = false;
+      let dragMoved = false;
+
+      function triggerBouquetBloom() {
+        bouquetSvg.classList.remove('bouquet-bloomed');
+        void bouquetSvg.offsetWidth;
+        bouquetSvg.classList.add('bouquet-bloomed');
+      }
+
+      function setScarfColor(color) {
+        activeScarfColor = color;
+        document.documentElement.style.setProperty('--active-scarf', color);
+        scarfFillNodes.forEach((n) => n.setAttribute('fill', color));
+        wrapThumb.style.color = color;
+      }
+
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          swatchBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          setScarfColor(btn.dataset.color);
+          if (isWrapped) {
+            const r = bouquetSvg.getBoundingClientRect();
+            burstPetals(r.left + r.width * 0.5, r.top + r.height * 0.58, 12);
+          }
+        });
+      });
+
+      function updateWrapProgress(pct) {
+        const clamped = Math.max(0, Math.min(1, pct));
+        const maxLeft = Math.max(0, wrapTrack.clientWidth - 46);
+        wrapFill.style.width = `${clamped * 100}%`;
+        wrapThumb.style.left = `${4 + clamped * maxLeft}px`;
+
+        if (clamped >= 0.78 && !isWrapped) {
+          completeScarfWrap();
+        }
+      }
+
+      function completeScarfWrap() {
+        isWrapped = true;
+        wrapFill.style.width = '100%';
+        const maxLeft = Math.max(0, wrapTrack.clientWidth - 46);
+        wrapThumb.style.left = `${4 + maxLeft}px`;
+        wrapLabel.textContent = 'Scarf Wrapped • Tap to wrap again';
+        scarfWrapGroup.classList.add('wrapped');
+        scarfQuote.classList.add('visible');
+
+        const rect = bouquetSvg.getBoundingClientRect();
+        burstPetals(rect.left + rect.width * 0.5, rect.top + rect.height * 0.55, 28);
+      }
+
+      wrapTrack.addEventListener('pointerdown', (e) => {
+        draggingWrap = true;
+        dragMoved = false;
+        wrapTrack.setPointerCapture(e.pointerId);
+        const rect = wrapTrack.getBoundingClientRect();
+        const pct = (e.clientX - rect.left) / rect.width;
+        if (!isWrapped && pct > 0.15) updateWrapProgress(pct);
+      });
+
+      wrapTrack.addEventListener('pointermove', (e) => {
+        if (!draggingWrap) return;
+        dragMoved = true;
+        const rect = wrapTrack.getBoundingClientRect();
+        const pct = (e.clientX - rect.left) / rect.width;
+        if (isWrapped && pct < 0.25) {
+          isWrapped = false;
+          scarfWrapGroup.classList.remove('wrapped');
+        }
+        updateWrapProgress(pct);
+      });
+
+      wrapTrack.addEventListener('pointerup', () => {
+        if (!draggingWrap) return;
+        draggingWrap = false;
+        if (!dragMoved) {
+          // Effortless tap-to-wrap support
+          if (isWrapped) {
+            scarfWrapGroup.classList.remove('wrapped');
+            setTimeout(() => completeScarfWrap(), 120);
+          } else {
+            completeScarfWrap();
+          }
+        } else if (!isWrapped) {
+          updateWrapProgress(0);
+        }
+      });
+
+      /* =====================================================================
+         5. CHAPTER 3: "WINGS OF FREEDOM" VINYL TURNTABLE (Song3.mp3 + SYNTH)
+         ===================================================================== */
+      const turntableDeck = document.getElementById('turntableDeck');
+      const playVinylBtn = document.getElementById('playVinylBtn');
+      const trackMeta = document.getElementById('trackMeta');
+      const songAudio = document.getElementById('songAudio');
+      const eqWrap = document.getElementById('eqWrap');
+
+      const EQ_BARS = 18;
+      const eqEls = [];
+      for (let i = 0; i < EQ_BARS; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'eq-bar';
+        eqWrap.appendChild(bar);
+        eqEls.push(bar);
+      }
+
+      let isVinylPlaying = false;
+      let usingFallbackSynth = false;
+      let audioCtx = null;
+      let analyser = null;
+      let freqData = null;
+      let mediaSourceConnected = false;
+      let synthMaster = null;
+      let synthInterval = null;
+      let chordStep = 0;
+
+      // Dreamy romantic midnight chord progression (Hz)
+      const AMBIENT_CHORDS = [
+        [185.00, 220.00, 277.18, 329.63], // F#m7
+        [146.83, 220.00, 277.18, 369.99], // Dmaj7
+        [220.00, 277.18, 329.63, 415.30], // Amaj7
+        [164.81, 246.94, 329.63, 369.99]  // Eadd9
+      ];
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playSynthChord(notes) {
+        if (!audioCtx || !synthMaster) return;
+        const now = audioCtx.currentTime;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, now);
+        filter.frequency.linearRampToValueAtTime(1180, now + 1.8);
+        filter.frequency.linearRampToValueAtTime(480, now + 3.9);
+        filter.connect(synthMaster);
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.detune.setValueAtTime((idx - 1.5) * 4, now);
+
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.055, now + 0.9);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 4.0);
+
+          osc.connect(g);
+          g.connect(filter);
+          osc.start(now);
+          osc.stop(now + 4.1);
+        });
+
+        // Soft sparkling music-box overtone
+        const sparkle = audioCtx.createOscillator();
+        const sg = audioCtx.createGain();
+        sparkle.type = 'sine';
+        sparkle.frequency.setValueAtTime(notes[notes.length - 1] * 2, now + 0.45);
+        sg.gain.setValueAtTime(0.0001, now + 0.45);
+        sg.gain.linearRampToValueAtTime(0.025, now + 0.55);
+        sg.gain.exponentialRampToValueAtTime(0.0005, now + 2.4);
+        sparkle.connect(sg);
+        sg.connect(synthMaster);
+        sparkle.start(now + 0.45);
+        sparkle.stop(now + 2.5);
+      }
+
+      function startFallbackSynth() {
+        const ctxA = ensureAudioContext();
+        if (!ctxA) return;
+        usingFallbackSynth = true;
+        if (!synthMaster) {
+          synthMaster = ctxA.createGain();
+          synthMaster.gain.value = 0.001;
+          synthMaster.connect(analyser);
+          analyser.connect(ctxA.destination);
+        }
+        const now = ctxA.currentTime;
+        synthMaster.gain.cancelScheduledValues(now);
+        synthMaster.gain.setTargetAtTime(0.9, now, 0.25);
+
+        playSynthChord(AMBIENT_CHORDS[chordStep % AMBIENT_CHORDS.length]);
+        chordStep++;
+        clearInterval(synthInterval);
+        synthInterval = setInterval(() => {
+          if (!isVinylPlaying || !usingFallbackSynth) return;
+          playSynthChord(AMBIENT_CHORDS[chordStep % AMBIENT_CHORDS.length]);
+          chordStep++;
+        }, 3600);
+
+        trackMeta.innerHTML = 'Playing &bull; <strong>Midnight Ambient Synth</strong> (add Song3.mp3 in folder)';
+      }
+
+      function stopFallbackSynth() {
+        clearInterval(synthInterval);
+        if (audioCtx && synthMaster) {
+          synthMaster.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
+        }
+      }
+
+      async function toggleVinyl() {
+        if (isVinylPlaying) {
+          isVinylPlaying = false;
+          turntableDeck.classList.remove('playing');
+          playVinylBtn.innerHTML = '&#9654;&nbsp; Play Midnight Record';
+          songAudio.pause();
+          stopFallbackSynth();
+          trackMeta.innerHTML = 'Paused &bull; <strong>Wings of Freedom Deck</strong>';
+          return;
+        }
+
+        isVinylPlaying = true;
+        turntableDeck.classList.add('playing');
+        playVinylBtn.innerHTML = '&#10074;&#10074;&nbsp; Pause Record';
+
+        const ctxA = ensureAudioContext();
+
+        if (!usingFallbackSynth) {
+          try {
+            if (ctxA && !mediaSourceConnected) {
+              try {
+                const src = ctxA.createMediaElementSource(songAudio);
+                src.connect(analyser);
+                analyser.connect(ctxA.destination);
+                mediaSourceConnected = true;
+              } catch (_) {
+                // Safe fallback if browser restricts MediaElementSource on local file://
+              }
+            }
+            await songAudio.play();
+            trackMeta.innerHTML = 'Now Spinning &bull; <strong>Song3.mp3</strong>';
+          } catch (_) {
+            startFallbackSynth();
+          }
+        } else {
+          startFallbackSynth();
+        }
+      }
+
+      songAudio.addEventListener('error', () => {
+        if (isVinylPlaying && !usingFallbackSynth) {
+          startFallbackSynth();
+        }
+      });
+
+      playVinylBtn.addEventListener('click', toggleVinyl);
+
+      function updateEqualizer() {
+        if (!isVinylPlaying) {
+          for (let i = 0; i < EQ_BARS; i++) {
+            eqEls[i].style.height = '5px';
+          }
+          return;
+        }
+
+        let hasLiveSignal = false;
+        if (analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+          for (let i = 0; i < 16; i++) {
+            if (freqData[i] > 2) { hasLiveSignal = true; break; }
+          }
+        }
+
+        for (let i = 0; i < EQ_BARS; i++) {
+          let h;
+          if (hasLiveSignal) {
+            const bin = Math.min(freqData.length - 1, Math.floor((i / EQ_BARS) * 18));
+            const val = freqData[bin] / 255;
+            h = 6 + val * 30 + Math.sin(time * 5 + i) * 2.5;
+          } else {
+            // Expressive harmonic wave fallback (e.g., if file:// CORS silences analyser)
+            const wave = Math.abs(Math.sin(time * 4.2 + i * 0.55) * Math.cos(time * 2.1 - i * 0.28));
+            h = 7 + wave * 28;
+          }
+          eqEls[i].style.height = `${Math.max(5, Math.min(36, h))}px`;
+        }
+      }
+
+      /* =====================================================================
+         6. CHAPTER 4: FROSTED MIST WIPE — URDU SHAYARI
+         ===================================================================== */
+      const mistFrame = document.getElementById('mistFrame');
+      const mistCanvas = document.getElementById('mistCanvas');
+      const mCtx = mistCanvas.getContext('2d', { willReadFrequently: true });
+      const mistStatus = document.getElementById('mistStatus');
+      const revealMistBtn = document.getElementById('revealMistBtn');
+      const refrostBtn = document.getElementById('refrostBtn');
+
+      let mistReady = false;
+      let mistCleared = false;
+      let wiping = false;
+      let lastMistPt = null;
+      let wipeCheckTick = 0;
+
+      function ensureMistCanvas(forceReset = false) {
+        const rect = mistFrame.getBoundingClientRect();
+        if (rect.width < 20 || rect.height < 20) return;
+        if (mistReady && !forceReset && mistCanvas.width === Math.floor(rect.width)) return;
+
+        mistCanvas.width = Math.floor(rect.width);
+        mistCanvas.height = Math.floor(rect.height);
+        mistCanvas.classList.remove('cleared');
+        mistCleared = false;
+        mistReady = true;
+
+        // Paint dark-pink frosted glass overlay
+        const mw = mistCanvas.width;
+        const mh = mistCanvas.height;
+        mCtx.globalCompositeOperation = 'source-over';
+        const grad = mCtx.createLinearGradient(0, 0, mw, mh);
+        grad.addColorStop(0, 'rgba(38, 12, 42, 0.96)');
+        grad.addColorStop(0.5, 'rgba(62, 18, 56, 0.94)');
+        grad.addColorStop(1, 'rgba(26, 9, 32, 0.97)');
+        mCtx.fillStyle = grad;
+        mCtx.fillRect(0, 0, mw, mh);
+
+        // Soft frost clouds & condensation dew sparkles
+        for (let i = 0; i < 42; i++) {
+          const rx = rand(0, mw);
+          const ry = rand(0, mh);
+          const rr = rand(24, 72);
+          const fg = mCtx.createRadialGradient(rx, ry, 2, rx, ry, rr);
+          fg.addColorStop(0, 'rgba(255, 180, 212, 0.16)');
+          fg.addColorStop(1, 'rgba(255, 133, 179, 0)');
+          mCtx.fillStyle = fg;
+          mCtx.beginPath();
+          mCtx.arc(rx, ry, rr, 0, Math.PI * 2);
+          mCtx.fill();
+        }
+
+        for (let i = 0; i < 65; i++) {
+          mCtx.fillStyle = 'rgba(255, 209, 227, 0.25)';
+          mCtx.beginPath();
+          mCtx.arc(rand(0, mw), rand(0, mh), rand(0.8, 2.2), 0, Math.PI * 2);
+          mCtx.fill();
+        }
+
+        // Subtle instruction etched on the frosted mist
+        mCtx.fillStyle = 'rgba(255, 209, 227, 0.72)';
+        mCtx.font = 'italic 15px Georgia, serif';
+        mCtx.textAlign = 'center';
+        mCtx.fillText('Wipe the midnight mist...', mw / 2, mh / 2);
+
+        mistStatus.textContent = 'Mist cleared: 0%';
+      }
+
+      function eraseMistAt(x, y) {
+        mCtx.globalCompositeOperation = 'destination-out';
+        const radius = 30;
+        const brush = mCtx.createRadialGradient(x, y, radius * 0.25, x, y, radius);
+        brush.addColorStop(0, 'rgba(0,0,0,1)');
+        brush.addColorStop(0.65, 'rgba(0,0,0,0.85)');
+        brush.addColorStop(1, 'rgba(0,0,0,0)');
+        mCtx.fillStyle = brush;
+        mCtx.beginPath();
+        mCtx.arc(x, y, radius, 0, Math.PI * 2);
+        mCtx.fill();
+      }
+
+      function computeMistProgress() {
+        const mw = mistCanvas.width;
+        const mh = mistCanvas.height;
+        if (!mw || !mh) return;
+        const data = mCtx.getImageData(0, 0, mw, mh).data;
+        let cleared = 0, total = 0;
+        const step = 12;
+        for (let y = 0; y < mh; y += step) {
+          for (let x = 0; x < mw; x += step) {
+            total++;
+            if (data[(y * mw + x) * 4 + 3] < 65) cleared++;
+          }
+        }
+        const pct = Math.min(100, Math.round((cleared / Math.max(total, 1)) * 100));
+        mistStatus.textContent = `Mist cleared: ${pct}%`;
+        if (pct >= 64 && !mistCleared) {
+          mistCleared = true;
+          mistCanvas.classList.add('cleared');
+          mistStatus.textContent = 'Mist cleared: 100% • For Iqra';
+          const rect = mistFrame.getBoundingClientRect();
+          burstPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+        }
+      }
+
+      function handleMistPointer(e) {
+        if (mistCleared) return;
+        const rect = mistCanvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * mistCanvas.width;
+        const y = ((e.clientY - rect.top) / rect.height) * mistCanvas.height;
+
+        if (lastMistPt) {
+          const dx = x - lastMistPt.x;
+          const dy = y - lastMistPt.y;
+          const dist = Math.hypot(dx, dy);
+          const steps = Math.max(1, Math.ceil(dist / 8));
+          for (let s = 1; s <= steps; s++) {
+            eraseMistAt(lastMistPt.x + (dx * s) / steps, lastMistPt.y + (dy * s) / steps);
+          }
+        } else {
+          eraseMistAt(x, y);
+        }
+        lastMistPt = { x, y };
+        spawnTrail(e.clientX, e.clientY, 3, true);
+
+        wipeCheckTick++;
+        if (wipeCheckTick % 8 === 0) computeMistProgress();
+      }
+
+      mistCanvas.addEventListener('pointerdown', (e) => {
+        wiping = true;
+        lastMistPt = null;
+        mistCanvas.setPointerCapture(e.pointerId);
+        handleMistPointer(e);
+      });
+
+      mistCanvas.addEventListener('pointermove', (e) => {
+        if (!wiping) return;
+        handleMistPointer(e);
+      });
+
+      mistCanvas.addEventListener('pointerup', () => {
+        if (!wiping) return;
+        wiping = false;
+        lastMistPt = null;
+        computeMistProgress();
+      });
+
+      revealMistBtn.addEventListener('click', () => {
+        mistCleared = true;
+        mistCanvas.classList.add('cleared');
+        mistStatus.textContent = 'Mist cleared: 100% • For Iqra';
+      });
+
+      refrostBtn.addEventListener('click', () => ensureMistCanvas(true));
+
+      /* =====================================================================
+         7. CHAPTER 5: CHIBI EREN & MIKASA SPRING PHYSICS + SKY LANTERNS
+         ===================================================================== */
+      const erenBox = document.getElementById('erenBox');
+      const mikasaBox = document.getElementById('mikasaBox');
+      const erenWrap = document.getElementById('erenWrap');
+      const mikasaWrap = document.getElementById('mikasaWrap');
+      const speechSpeaker = document.getElementById('speechSpeaker');
+      const speechText = document.getElementById('speechText');
+      const releaseLanternBtn = document.getElementById('releaseLanternBtn');
+      const lanternCountEl = document.getElementById('lanternCount');
+
+      const EREN_LINES = [
+        'No matter how chaotic the world gets, IQ, talking to you always brings peace.',
+  'Across every sky and every timeline, you will always be my safest space, Iqra.',
+  'Take a breath and rest under the hilltop tree, IQ—you deserve all the calm in the world.'
+];
+      const MIKASA_LINES = [
+        'Whenever the world feels too heavy, IQ, remember you never have to face it alone.',
+  'Some friendships feel like home—thank you for always being that person, Iqra.',
+  'Keep smiling like that, IQ. Your peace and happiness genuinely matter.'
+];
+
+      let erenIdx = 0;
+      let mikasaIdx = 0;
+      let lanternCounter = 0;
+
+      // Real damped spring physics state for each plushie
+      const springs = {
+        eren:   { el: erenWrap,   scaleX: 1, scaleY: 1, y: 0, rot: 0, vx: 0, vy: 0, vY: 0, vR: 0 },
+        mikasa: { el: mikasaWrap, scaleX: 1, scaleY: 1, y: 0, rot: 0, vx: 0, vy: 0, vY: 0, vR: 0 }
+      };
+
+      function squishPlushie(key, ev) {
+        const s = springs[key];
+        // Instant plushie squish impulse
+        s.scaleX = 1.22;
+        s.scaleY = 0.78;
+        s.y = -18;
+        s.rot = key === 'eren' ? -8 : 8;
+        s.vx = 0.08;
+        s.vy = -0.1;
+        s.vY = -5.5;
+        s.vR = key === 'eren' ? 2.8 : -2.8;
+
+        const rect = s.el.getBoundingClientRect();
+        const cx = ev && ev.clientX ? ev.clientX : rect.left + rect.width / 2;
+        const cy = rect.top + 26;
+        popFloatingHearts(cx, cy, 5);
+
+        if (key === 'eren') {
+          speechSpeaker.textContent = 'Chibi Eren → IQ';
+          speechText.textContent = `"${EREN_LINES[erenIdx % EREN_LINES.length]}"`;
+          erenIdx++;
+        } else {
+          speechSpeaker.textContent = 'Chibi Mikasa → IQ';
+          speechText.textContent = `"${MIKASA_LINES[mikasaIdx % MIKASA_LINES.length]}"`;
+          mikasaIdx++;
+        }
+      }
+
+      function popFloatingHearts(x, y, count = 4) {
+        for (let i = 0; i < count; i++) {
+          const h = document.createElement('span');
+          h.className = 'pop-heart';
+          h.innerHTML = i % 2 === 0 ? '&#10084;' : '&#9825;';
+          h.style.left = `${x + rand(-22, 22)}px`;
+          h.style.top = `${y + rand(-10, 10)}px`;
+          h.style.fontSize = `${rand(14, 22)}px`;
+          h.style.setProperty('--dx', `${rand(-26, 26)}px`);
+          h.style.setProperty('--dx2', `${rand(-42, 42)}px`);
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 1450);
+        }
+      }
+
+      function updateSprings() {
+        const stiffness = 0.16;
+        const damping = 0.76;
+
+        ['eren', 'mikasa'].forEach((k) => {
+          const s = springs[k];
+          s.vx = (s.vx + (1 - s.scaleX) * stiffness) * damping;
+          s.vy = (s.vy + (1 - s.scaleY) * stiffness) * damping;
+          s.vY = (s.vY + (0 - s.y) * stiffness) * damping;
+          s.vR = (s.vR + (0 - s.rot) * stiffness) * damping;
+
+          s.scaleX += s.vx;
+          s.scaleY += s.vy;
+          s.y += s.vY;
+          s.rot += s.vR;
+
+          s.el.style.transform = `translate3d(0, ${s.y.toFixed(2)}px, 0) scale(${s.scaleX.toFixed(3)}, ${s.scaleY.toFixed(3)}) rotate(${s.rot.toFixed(2)}deg)`;
+        });
+      }
+
+      erenBox.addEventListener('click', (e) => squishPlushie('eren', e));
+      mikasaBox.addEventListener('click', (e) => squishPlushie('mikasa', e));
+      erenBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); squishPlushie('eren'); } });
+      mikasaBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); squishPlushie('mikasa'); } });
+
+      function releaseLanternWithCounter(xPos) {
+        spawnSkyLantern(xPos);
+        lanternCounter++;
+        lanternCountEl.innerHTML = `&#10022; Sky Lanterns Lit: ${lanternCounter}`;
+      }
+
+      releaseLanternBtn.addEventListener('click', (e) => {
+        releaseLanternWithCounter();
+        spawnTrail(e.clientX, e.clientY, 8, false);
+      });
+
+      // Allow tapping open sky background in Chapter 5 to release lanterns
+      bgCanvas.addEventListener('click', (e) => {
+        if (currentChapter === 4) {
+          releaseLanternWithCounter(e.clientX);
+          spawnTrail(e.clientX, e.clientY, 6, false);
+        }
+      });
+
+      /* =====================================================================
+         8. UNIFIED 60FPS MASTER ANIMATION LOOP
+         ===================================================================== */
+      let prevTime = performance.now();
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - prevTime) / 1000);
+        prevTime = now;
+
+        renderBackground(dt);
+        updateEqualizer();
+        updateSprings();
+
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeBg();
+        if (currentChapter === 3) ensureMistCanvas(false);
+      });
+
+      resizeBg();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
